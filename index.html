@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Suds Tavern | Boise's College Dive Bar · Across from Bronco Stadium</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --night: #15130F;
+  --night-2: #211D16;
+  --sand: #F4EFE4;
+  --sand-2: #E8DFC9;
+  --line: #CDBF9E;
+  --muted: #8E8268;
+  --orange: #D6552B;
+  --orange-bright: #F26B33;
+  --gold: #E0A53C;
+  --white: #FFFFFF;
+}
+body { background: var(--sand); color: var(--night); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+.cond { font-family: 'Arial Narrow', 'Helvetica Neue', sans-serif; font-stretch: condensed; }
+
+nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 56px; position: absolute; top: 0; left: 0; right: 0; z-index: 50; }
+.nav-logo { font-size: 26px; font-weight: 900; letter-spacing: 3px; color: var(--sand); text-transform: uppercase; }
+.nav-logo span { color: var(--orange-bright); }
+.nav-links { display: flex; gap: 36px; }
+.nav-links a { font-size: 13px; letter-spacing: 1.5px; color: rgba(244,239,228,0.8); text-decoration: none; text-transform: uppercase; font-weight: 600; transition: color 0.2s; }
+.nav-links a:hover { color: var(--orange-bright); }
+.nav-cta { font-size: 13px; letter-spacing: 1.5px; color: var(--night); background: var(--gold); text-decoration: none; text-transform: uppercase; padding: 12px 24px; font-weight: 800; transition: all 0.2s; }
+.nav-cta:hover { background: var(--sand); }
+
+.hero { min-height: 100vh; background: var(--night); display: flex; align-items: center; padding: 120px 56px 80px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background:
+  radial-gradient(circle at 80% 25%, rgba(214,85,43,0.22), transparent 45%),
+  radial-gradient(circle at 10% 85%, rgba(224,165,60,0.12), transparent 42%); }
+.hero-inner { max-width: 1080px; position: relative; z-index: 2; }
+.hero-eyebrow { font-size: 13px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 24px; font-weight: 700; opacity: 0; animation: rise 0.8s ease forwards; }
+.hero h1 { font-size: 92px; line-height: 0.98; color: var(--sand); font-weight: 900; letter-spacing: -2px; margin-bottom: 28px; max-width: 900px; text-transform: uppercase; opacity: 0; animation: rise 0.8s ease 0.12s forwards; }
+.hero h1 span { color: var(--orange-bright); }
+.hero p { font-size: 19px; line-height: 1.7; color: rgba(244,239,228,0.72); max-width: 520px; margin-bottom: 40px; opacity: 0; animation: rise 0.8s ease 0.26s forwards; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: rise 0.8s ease 0.4s forwards; }
+.btn-orange { display: inline-block; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); background: var(--orange); padding: 17px 38px; text-decoration: none; font-weight: 800; transition: all 0.2s; }
+.btn-orange:hover { background: var(--orange-bright); transform: translateY(-2px); }
+.btn-ghost { display: inline-block; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sand); border: 2px solid rgba(244,239,228,0.35); padding: 15px 36px; text-decoration: none; font-weight: 700; transition: all 0.2s; }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.hero-meta { display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap; opacity: 0; animation: rise 0.8s ease 0.54s forwards; }
+.hero-meta-item { font-size: 13px; color: rgba(244,239,228,0.55); letter-spacing: 0.5px; text-transform: uppercase; }
+.hero-meta-item strong { display: block; font-size: 24px; color: var(--sand); margin-bottom: 4px; font-weight: 900; letter-spacing: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+.section { padding: 120px 56px; }
+.section-night { background: var(--night); color: var(--sand); }
+.section-sand2 { background: var(--sand-2); }
+.eyebrow { font-size: 12px; letter-spacing: 5px; color: var(--orange); text-transform: uppercase; margin-bottom: 22px; font-weight: 800; }
+.section-night .eyebrow { color: var(--gold); }
+.section h2 { font-size: 54px; font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 24px; max-width: 720px; text-transform: uppercase; }
+.lead { font-size: 19px; line-height: 1.8; color: var(--muted); max-width: 600px; }
+.section-night .lead { color: rgba(244,239,228,0.6); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin-top: 56px; }
+.split-visual { aspect-ratio: 4/5; background: linear-gradient(160deg, #211D16, #15130F); border: 1px solid rgba(224,165,60,0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 40px; }
+.split-visual::after { content: ''; position: absolute; inset: 18px; border: 1px dashed rgba(214,85,43,0.4); }
+.split-visual .ph-ico { width: 54px; height: 54px; margin-bottom: 18px; position: relative; z-index: 2; }
+.split-visual .ph-ico svg { width: 100%; height: 100%; stroke: rgba(224,165,60,0.6); }
+.split-visual .ph-t { font-size: 22px; color: rgba(244,239,228,0.7); position: relative; z-index: 2; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; text-align: center; }
+.split-visual .ph-s { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(244,239,228,0.4); position: relative; z-index: 2; text-align: center; }
+.split-text .pull { font-size: 26px; font-weight: 800; color: var(--night); line-height: 1.5; margin-bottom: 26px; }
+.split-text p { font-size: 18px; line-height: 1.85; color: var(--muted); margin-bottom: 24px; }
+
+.gameday { background: var(--night); padding: 110px 56px; text-align: center; position: relative; overflow: hidden; }
+.gameday::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(214,85,43,0.2), transparent 55%); }
+.gameday-inner { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
+.gameday h2 { font-size: 60px; font-weight: 900; color: var(--sand); margin-bottom: 20px; line-height: 1.02; text-transform: uppercase; letter-spacing: -1.5px; }
+.gameday h2 span { color: var(--orange-bright); }
+.gameday p { font-size: 18px; color: rgba(244,239,228,0.7); line-height: 1.75; margin-bottom: 38px; }
+
+.specials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 56px; }
+.special { background: var(--sand); padding: 40px 34px; }
+.special-day { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-weight: 800; margin-bottom: 12px; }
+.special-name { font-size: 24px; font-weight: 900; color: var(--night); margin-bottom: 10px; text-transform: uppercase; letter-spacing: -0.5px; }
+.special-desc { font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+.amen-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
+.amen { background: var(--night-2); border: 1px solid rgba(224,165,60,0.18); padding: 32px 24px; text-align: center; }
+.amen-num { font-size: 40px; font-weight: 900; color: var(--gold); margin-bottom: 8px; letter-spacing: -1px; }
+.amen-label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(244,239,228,0.6); font-weight: 600; }
+
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 56px; }
+.hours-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.hours-row:last-child { border-bottom: none; }
+.hours-day { color: var(--night); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+.hours-time { color: var(--muted); }
+.visit-info { font-size: 16px; line-height: 2; color: var(--night); }
+.visit-info strong { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; margin-top: 22px; font-weight: 800; }
+.visit-info strong:first-child { margin-top: 0; }
+.visit-info a { color: var(--night); text-decoration: none; border-bottom: 2px solid var(--gold); font-weight: 700; }
+.map-wrap { border: 1px solid var(--line); overflow: hidden; margin-top: 30px; }
+.map-wrap iframe { width: 100%; height: 280px; border: none; display: block; }
+
+.cta { background: var(--orange); padding: 130px 56px; text-align: center; }
+.cta h2 { font-size: 64px; font-weight: 900; color: var(--white); letter-spacing: -2px; margin-bottom: 22px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.0; text-transform: uppercase; }
+.cta p { font-size: 18px; color: rgba(255,255,255,0.85); margin-bottom: 40px; font-weight: 500; }
+.cta .btn-night { display: inline-block; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sand); background: var(--night); padding: 20px 48px; text-decoration: none; font-weight: 800; transition: all 0.2s; }
+.cta .btn-night:hover { transform: translateY(-2px); }
+
+footer { background: var(--night); padding: 56px 56px 32px; }
+.footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: 44px; }
+.footer-logo { font-size: 24px; font-weight: 900; color: var(--sand); letter-spacing: 2px; text-transform: uppercase; }
+.footer-logo span { color: var(--orange-bright); }
+.footer-links { display: flex; gap: 44px; flex-wrap: wrap; }
+.footer-col h4 { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; font-weight: 700; }
+.footer-col a { display: block; font-size: 13px; color: rgba(244,239,228,0.6); text-decoration: none; margin-bottom: 11px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid rgba(224,165,60,0.15); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  nav { padding: 18px 22px; } .nav-links { display: none; }
+  .hero { padding: 100px 22px 60px; } .hero h1 { font-size: 52px; }
+  .section { padding: 70px 22px; } .section h2 { font-size: 34px; }
+  .gameday { padding: 70px 22px; } .gameday h2 { font-size: 38px; }
+  .cta { padding: 80px 22px; } .cta h2 { font-size: 40px; }
+  .split, .visit-grid { grid-template-columns: 1fr; gap: 40px; }
+  .specials-grid { grid-template-columns: 1fr; }
+  .amen-grid { grid-template-columns: 1fr 1fr; }
+  footer { padding: 44px 22px 28px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SUDS <span>TAVERN</span></div>
+  <div class="nav-links">
+    <a href="#about">The Bar</a>
+    <a href="#gameday">Game Day</a>
+    <a href="#specials">Specials</a>
+    <a href="#visit">Find Us</a>
+  </div>
+  <a class="nav-cta" href="tel:12083459656">Call (208) 345-9656</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Boise's College Dive Bar · Since Forever</div>
+    <h1>Cheap beer.<br>Every game.<br><span>Right by the stadium.</span></h1>
+    <p>A no-frills neighborhood college bar across from Bronco Stadium. 16 TVs, pool tables, the coldest drinks in town, and the kind of bartenders who know your order before you sit down.</p>
+    <div class="hero-btns">
+      <a class="btn-orange" href="#gameday">Game Day at Suds</a>
+      <a class="btn-ghost" href="#visit">Find Us</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>4.4★</strong>209 Reviews</div>
+      <div class="hero-meta-item"><strong>16 TVs</strong>Every Game On</div>
+      <div class="hero-meta-item"><strong>'Til 2 AM</strong>Every Night</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="reveal">
+    <div class="eyebrow">The Bar</div>
+    <h2>Your spot before, during &amp; after the game.</h2>
+    <p class="lead">No pretension, no markup, no nonsense. Just a close-knit neighborhood bar that's been taking care of Boise State students and locals for years.</p>
+  </div>
+  <div class="split">
+    <div class="split-visual reveal">
+      <div class="ph-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+      <div class="ph-t">Your photos here</div>
+      <div class="ph-s">The bar · game nights · the crew</div>
+    </div>
+    <div class="split-text reveal">
+      <div class="pull">"There are very few places you walk into and they know exactly what you want to drink. That's Suds."</div>
+      <p>16 HDTVs so you never miss a play. Pool tables, killer drink specials, and unparalleled bartenders — Gabby, Sage, Jules — who make regulars out of first-timers and remember your order every time.</p>
+      <p>Walk across from the stadium on game day, post up, and stay 'til close. That's the whole idea.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gameday" id="gameday">
+  <div class="gameday-inner reveal">
+    <div class="eyebrow" style="color:var(--gold)">Game Day</div>
+    <h2>A Hail Mary from <span>Bronco Stadium.</span></h2>
+    <p>Every game, every screen, all 16 of them. Get here before kickoff to claim your spot, ride the whole game with cold cheap beer, and keep it going long after the final whistle. This is where Boise watches.</p>
+    <a class="btn-orange" href="tel:12083459656" style="background:var(--gold);color:var(--night);">Call Ahead for the Big Game</a>
+  </div>
+</section>
+
+<section class="section section-sand2" id="specials">
+  <div class="reveal">
+    <div class="eyebrow">Why Suds</div>
+    <h2>The good stuff, priced right.</h2>
+    <p class="lead">It's a college bar — the prices match. Cheap pours, big specials, and zero attitude about it.</p>
+  </div>
+  <div class="specials-grid">
+    <div class="special reveal">
+      <div class="special-day">Every Night</div>
+      <div class="special-name">Coldest &amp; Cheapest</div>
+      <div class="special-desc">Top-shelf at well prices and the coldest beer around. "Shocked to see Grey Goose at $4.50" — straight from the reviews.</div>
+    </div>
+    <div class="special reveal">
+      <div class="special-day">Tuesdays</div>
+      <div class="special-name">Tuesdays w/ Gabby</div>
+      <div class="special-desc">The regulars' favorite night of the week. Fun energy, busy or quiet, and a bartender who remembers your go-to.</div>
+    </div>
+    <div class="special reveal">
+      <div class="special-day">Open Late</div>
+      <div class="special-name">'Til 2 AM Daily</div>
+      <div class="special-desc">When the rest of downtown calls it, Suds is still going. The late-night spot near campus, seven days a week.</div>
+    </div>
+  </div>
+  <div class="amen-grid reveal">
+    <div class="amen"><div class="amen-num">16</div><div class="amen-label">HD TVs</div></div>
+    <div class="amen"><div class="amen-num">2</div><div class="amen-label">Pool Tables</div></div>
+    <div class="amen"><div class="amen-num">2AM</div><div class="amen-label">Last Call</div></div>
+    <div class="amen"><div class="amen-num">∞</div><div class="amen-label">Game Day Energy</div></div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="reveal">
+    <div class="eyebrow">Find Us</div>
+    <h2>Across from the stadium.</h2>
+  </div>
+  <div class="visit-grid">
+    <div class="reveal">
+      <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">3:00 PM – 2:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">3:00 PM – 2:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">3:00 PM – 2:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">3:00 PM – 2:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">2:00 PM – 2:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">2:00 PM – 2:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">12:00 PM – 2:00 AM</span></div>
+    </div>
+    <div class="reveal">
+      <div class="visit-info">
+        <strong>Address</strong>
+        1024 S Broadway Ave, Boise, ID 83706
+        <strong>Phone</strong>
+        <a href="tel:12083459656">(208) 345-9656</a>
+        <strong>The Spot</strong>
+        Right across from Bronco Stadium
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://maps.google.com/maps?q=1024+S+Broadway+Ave,+Boise,+ID+83706&t=&z=16&ie=UTF8&iwloc=&output=embed" title="Suds Tavern location" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>See you at Suds.</h2>
+  <p>Cold beer, every game, right by the stadium. Come post up.</p>
+  <a class="btn-night" href="tel:12083459656">Call (208) 345-9656</a>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">SUDS <span>TAVERN</span></div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>The Bar</h4>
+        <a href="#about">About</a>
+        <a href="#gameday">Game Day</a>
+        <a href="#specials">Specials</a>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <a href="#visit">Hours</a>
+        <a href="https://maps.google.com/maps?q=1024+S+Broadway+Ave,+Boise,+ID+83706" target="_blank">Directions</a>
+        <a href="tel:12083459656">Call</a>
+      </div>
+      <div class="footer-col">
+        <h4>Social</h4>
+        <a href="https://www.instagram.com/sudstavern/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Suds Tavern · 1024 S Broadway Ave, Boise, ID</p>
+    <p>Boise's College Dive Bar · Open 'Til 2 AM</p>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
